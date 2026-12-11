@@ -876,7 +876,7 @@ private fun ConsoleHeader(
 @Composable
 private fun HeaderStat(title: String, value: String, charging: Boolean = false) {
     Column(horizontalAlignment = Alignment.Start) {
-        Text(title.uppercase(), style = NoopType.footnote, color = Palette.textTertiary)
+        Text(title, style = NoopType.footnote, color = Palette.textTertiary)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(
                 value, style = NoopType.captionNumber, color = Palette.textSecondary,
@@ -1289,7 +1289,7 @@ private fun LiveProofMetric(modifier: Modifier, label: String, value: String, ti
             .padding(10.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text(label.uppercase(), style = NoopType.footnote, color = Palette.textTertiary)
+        Text(label, style = NoopType.footnote, color = Palette.textTertiary)
         Text(
             value,
             style = NoopType.captionNumber,

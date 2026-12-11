@@ -536,7 +536,7 @@ private fun PipScoreRow(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(Metrics.space8)) {
         Text(
-            text = label.uppercase(),
+            text = label,
             style = NoopType.overline,
             color = Palette.textSecondary,
         )

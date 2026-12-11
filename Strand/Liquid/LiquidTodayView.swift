@@ -768,14 +768,14 @@ struct LiquidTodayView: View {
     private var yourCardsSection: some View {
         VStack(spacing: 8) {
             HStack {
-                Text("YOUR CARDS").font(StrandFont.overline).tracking(1.6)
+                Text("YOUR CARDS").font(StrandFont.overline)
                     .foregroundStyle(StrandPalette.textTertiary)
                 Spacer()
                 Button { customizationDestination = .yourCards } label: {
                     // #492 item 4 parity: unify the Your Cards / Key Metrics edit affordance to "EDIT" across
                     // platforms (Android #563). Reuse the localized "Edit" key, uppercased at display, so this
                     // stays translated (BEARBEITEN / MODIFIER / …) without a new literal.
-                    Text(String(localized: "Edit").uppercased()).font(StrandFont.overlineScaled(11)).tracking(1.0)
+                    Text(String(localized: "Edit")).font(StrandFont.overlineScaled(11))
                         .foregroundStyle(StrandPalette.accent)
                 }
                 .buttonStyle(.plain)
@@ -1134,7 +1134,7 @@ struct LiquidTodayView: View {
                 LiquidVessel(value: frac, tint: tint, animated: false, tapPassesThrough: true)
                     .frame(width: 30, height: 30)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(title.uppercased()).font(StrandFont.overlineScaled(11)).tracking(1.0)
+                    Text(title).font(StrandFont.overlineScaled(11))
                         .foregroundStyle(StrandPalette.textPrimary)
                     Text(sub).font(StrandFont.caption).foregroundStyle(StrandPalette.textTertiary)
                 }
@@ -1193,7 +1193,7 @@ struct LiquidTodayView: View {
                 card {
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
-                            Text("SYNTHESIS").font(StrandFont.overline).tracking(1.6)
+                            Text("SYNTHESIS").font(StrandFont.overline)
                                 .foregroundStyle(StrandPalette.textSecondary)
                             Spacer()
                             Text(synthesisExpanded
@@ -1256,7 +1256,7 @@ struct LiquidTodayView: View {
         return card {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Text("RECOVERY VITALS").font(StrandFont.overline).tracking(1.6)
+                    Text("RECOVERY VITALS").font(StrandFont.overline)
                         .foregroundStyle(StrandPalette.textSecondary)
                     Spacer()
                     if let line = vitalsProvenanceLine {
@@ -1351,9 +1351,8 @@ struct LiquidTodayView: View {
                 sectionHead("KEY METRICS", trailing: keyMetricsDetailed ? trendWindowLabel : nil)
                 // #430 parity: the SAME editor the classic grid uses — selection + order + Detailed tiles.
                 Button { customizationDestination = .keyMetrics } label: {
-                    Text(String(localized: "Edit").uppercased())
+                    Text(String(localized: "Edit"))
                         .font(StrandFont.overlineScaled(11))
-                        .tracking(1.0)
                         .foregroundStyle(StrandPalette.accent)
                 }
                 .buttonStyle(.plain)
@@ -1476,9 +1475,8 @@ struct LiquidTodayView: View {
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(tint.opacity(0.72))
                     .frame(width: 14)
-                Text(label.uppercased())
+                Text(label)
                     .font(StrandFont.overlineScaled(10))
-                    .tracking(1.0)
                     .foregroundStyle(StrandPalette.textTertiary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.82)
@@ -1607,7 +1605,7 @@ struct LiquidTodayView: View {
     /// Matches the Android twin, whose `SectionHeader` already takes `trailing: String? = null`.
     private func sectionHead(_ title: String, trailing: String? = nil) -> some View {
         HStack(alignment: .firstTextBaseline) {
-            Text(LocalizedStringKey(title)).font(StrandFont.overline).tracking(1.6).foregroundStyle(StrandPalette.textTertiary)
+            Text(LocalizedStringKey(title)).font(StrandFont.overline).foregroundStyle(StrandPalette.textTertiary)
             Spacer()
             if let trailing {
                 Text(LocalizedStringKey(trailing)).font(StrandFont.caption).foregroundStyle(StrandPalette.textTertiary)
@@ -2290,7 +2288,7 @@ private struct HeroScoreCell: View {
                 HStack(spacing: 3) {
                     // #74: one line, shrink-to-fit rather than wrap under large Dynamic Type (mirrors the
                     // score number above) so CHARGE/EFFORT/REST never grow the hero card to two lines.
-                    Text(label.uppercased()).font(StrandFont.overline).tracking(1.6)
+                    Text(label).font(StrandFont.overline)
                         .lineLimit(1).minimumScaleFactor(0.7)
                     Image(systemName: "chevron.right").font(.system(size: 9, weight: .semibold)).opacity(0.6)
                 }
@@ -2508,7 +2506,6 @@ private struct LiquidLiveHR: View {
                 HStack(spacing: NoopMetrics.space1) {
                     Text("BEATS PER MINUTE")
                         .font(StrandFont.overline)
-                        .tracking(1.6)
                         .foregroundStyle(StrandPalette.textSecondary)
                         .lineLimit(1)
                         .minimumScaleFactor(0.65)

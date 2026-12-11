@@ -138,7 +138,6 @@ struct LiveWorkoutView: View {
                     if model.activeWorkout?.isPaused == true { Text("Paused") }
                     else { Text("Recording workout") }
                 }
-                .textCase(.uppercase)
                 .font(StrandFont.overline).tracking(StrandFont.overlineTracking)
                 .foregroundStyle(StrandPalette.metricRose)
             }
@@ -570,10 +569,10 @@ private struct DistancePaceRowIfPresent: View {
                 HStack(spacing: 0) {
                     // "Distance"/"Pace" are already localized (reused from the detail view); uppercased for
                     // the caps stat grid, exactly as the detail route stats do.
-                    stat(String(localized: "Distance").uppercased(),
+                    stat(String(localized: "Distance"),
                          UnitFormatter.distanceFromMeters(recorder.distanceM, system: distanceUnitSystem))
                     statDivider
-                    stat(String(localized: "Pace").uppercased(),
+                    stat(String(localized: "Pace"),
                          UnitFormatter.paceFromSecPerKm(recorder.paceSecPerKm, system: distanceUnitSystem))
                 }
             }

@@ -194,7 +194,6 @@ struct HowNoopWorksView: View {
                         Text(section.overline)
                             .font(StrandFont.overline)
                             .tracking(StrandFont.overlineTracking)
-                            .textCase(.uppercase)
                             .foregroundStyle(section.tint)
                         Text(section.title)
                             .font(StrandFont.headline)
